@@ -6,197 +6,162 @@
 
     <title>Blue Horizons, Grey Heart — Hassan Jatoi</title>
 
-    <!-- Google Fonts: Cormorant Garamond (Serif) & Montserrat (Sans-Serif) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair for Headings, Inter for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         :root {
-            --primary: #4f46e5;
-            --accent: #7c3aed;
-            /* Deeper Modern Blue palette */
-            --page-bg: #e0e7ff; 
-            --card-bg: #f0f9ff; /* Soft Blue/Azure tint for modern reading feel */
-            --text-main: #0f172a;
-            --text-story: #1e293b;
+            --sky-bg: #f0f7ff;
+            --sky-accent: #e0efff;
+            --gradient-start: #6366f1;
+            --gradient-end: #9333ea;
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--page-bg);
-            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2ff, #c7d2fe);
+            color: #111;
             scroll-behavior: smooth;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
-            line-height: 1.6;
         }
 
         /* Hero Section Styling */
         .hero-section {
-            background: #0f172a; 
-            padding: 100px 20px 140px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            padding: 100px 0 160px 0;
             text-align: center;
             color: white;
-            position: relative;
         }
 
         .hero-section h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.5rem, 12vw, 5.5rem);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
             font-weight: 700;
-            line-height: 1;
-            margin-bottom: 1rem;
             letter-spacing: -0.02em;
         }
 
         .hero-section .author {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(0.9rem, 3vw, 1.1rem);
-            opacity: 0.8;
-            letter-spacing: 0.3em;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            font-weight: 400;
         }
 
-        /* Reading Card Container - Light Blue Background */
+        /* Book Card Container - Sky Blue Color */
         .book-card {
-            max-width: 800px;
-            margin: -80px 16px 80px;
-            background: var(--card-bg);
-            border-radius: 16px; 
+            max-width: 900px;
+            margin: -100px auto 80px auto;
+            background: var(--sky-bg); /* Modern sky-tinted reading surface */
+            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 40px 100px -20px rgba(30, 58, 138, 0.15);
-            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            position: relative;
             z-index: 10;
-            position: relative;
-            border: 1px solid rgba(186, 230, 253, 0.5);
         }
 
-        @media (min-width: 768px) {
-            .book-card {
-                margin: -100px auto 100px;
-                padding: 60px;
-            }
-        }
-
-        /* Image Containers Styling */
-        .img-container {
+        /* Image Styling */
+        .img-box {
             width: 100%;
-            aspect-ratio: 16/9;
-            border-radius: 8px;
+            height: 480px;
+            border-radius: 20px;
             overflow: hidden;
-            background: #cbd5e1;
+            background: #dbeafe;
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 3.5rem 0;
+            margin: 40px 0;
         }
 
-        .img-container img {
+        .img-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .img-container img.loaded {
+        .img-box img.loaded {
             opacity: 1;
         }
 
-        /* Tags and Text Styling */
-        .tag-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 32px;
-        }
-
-        .tag {
-            padding: 4px 12px;
-            border-bottom: 1px solid #7dd3fc;
-            color: #475569;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-        }
-
-        .story-block {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.25rem, 4vw, 1.55rem);
+        /* Story Text Styling */
+        .story-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
             line-height: 1.9;
-            color: var(--text-story);
-            max-width: 650px;
-            margin: 0 auto;
+            color: #1e293b;
+            max-width: 720px;
+            margin: 30px auto;
             text-align: justify;
-            font-style: normal;
-            font-weight: 400;
         }
 
-        .story-block p {
+        .story-text p {
             margin-bottom: 2rem;
         }
 
-        .section-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.8rem, 8vw, 2.8rem);
-            margin-top: 80px;
-            text-align: center;
+        /* Section Components */
+        .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #4f46e5;
+            font-size: 0.85rem;
             font-weight: 600;
-            color: #0c4a6e;
+            margin: 5px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-top: 60px;
+            text-align: center;
+            color: #0f172a;
         }
 
         .divider {
-            width: 40px;
-            height: 2px;
-            margin: 16px auto 48px;
-            background: #bae6fd;
+            width: 80px;
+            height: 5px;
+            border-radius: 999px;
+            margin: 15px auto 40px;
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
         }
 
-        /* UI Elements */
-        #progress-wrap { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: rgba(255,255,255,0.1); z-index: 100; }
-        #progress-bar { height: 100%; width: 0; background: var(--primary); transition: width 0.1s; }
+        /* UI elements */
+        #progress-wrap { position: fixed; top: 0; left: 0; height: 5px; width: 100%; background: rgba(255,255,255,0.2); z-index: 100; }
+        #progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #6366f1, #9333ea); }
 
         .fab {
             position: fixed;
             right: 30px;
             bottom: 30px;
-            width: 44px;
-            height: 44px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            background: #0f172a;
+            background: linear-gradient(135deg, #6366f1, #9333ea);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
             opacity: 0;
             visibility: hidden;
-            transition: 0.4s ease;
-            z-index: 50;
+            transition: 0.4s;
+            z-index: 100;
         }
         .fab.visible { opacity: 1; visibility: visible; }
-
-        .loading-text {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: #64748b;
-        }
 
         footer {
             padding: 80px 20px;
             text-align: center;
             color: #475569;
-            font-size: 0.75rem;
-            letter-spacing: 0.4em;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
             text-transform: uppercase;
         }
     </style>
@@ -204,99 +169,108 @@
 
 <body>
 
+    <!-- Scroll Progress -->
     <div id="progress-wrap">
         <div id="progress-bar"></div>
     </div>
 
+
+    <!-- Back to Top Button -->
     <div class="fab" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+        <i data-lucide="arrow-up"></i>
     </div>
 
+
+    <!-- Hero Section -->
     <header class="hero-section">
         <h1>Blue Horizons, Grey Heart</h1>
-        <div class="author">By Hassan Jatoi</div>
+        <div class="author">by Hassan Jatoi</div>
     </header>
 
-    <main class="book-card">
 
-        <!-- Initial Header Image Block -->
-        <div class="img-container" id="cover-img">
-            <span class="loading-text">Preparing the canvas</span>
+    <!-- Main Reading Area -->
+    <main class="book-card px-8">
+
+        <!-- Cover Image Block -->
+        <div class="img-box" id="cover-img">
+            <span class="text-blue-400">Opening the horizons...</span>
         </div>
 
-        <!-- Tags Block -->
-        <div class="tag-container">
+
+        <!-- Metadata Tags -->
+        <div class="text-center mt-6">
             <span class="tag">Drama</span>
             <span class="tag">Emotional</span>
-            <span class="tag">Poetic</span>
+            <span class="tag">Philosophy</span>
         </div>
 
-        <!-- Block 1: Intro Text -->
-        <div class="story-block">
-            <p>
-                The sea has a way of speaking when everything else has gone quiet. It does not whisper; it roars, a constant reminder that some things in this world are too vast to be contained by words. I stood there, the salt air stinging my eyes, watching the blue horizon stretch out until it touched the edge of my memory. It was beautiful, yet it felt like a cruel irony. How could something so bright reflect a heart that felt so heavy and grey?
-            </p>
 
+        <!-- Introduction/Synopsis Text -->
+        <div class="story-text">
             <p>
-                Grief is not a single event; it is a landscape you wake up in every morning. Some days the fog is so thick you cannot see your own hands in front of you. Other days, like today, the sun is blinding, illuminating every crack and crevice of the void left behind. I walked along the wet sand, my footsteps disappearing behind me as quickly as they were made. The ocean was reclaiming the shore, just as time was reclaiming the life I once knew, leaving only a hollow space where a heart used to beat with purpose.
+                In a world of silence and solitude, one soul walks the shores of life burdened by grief and philosophical thoughts. Each horizon reflects the grey shades of sorrow, but within lies a fragile glimmer of hope and understanding. The sea does not speak in human tongues, yet it says everything we are too afraid to voice.
             </p>
         </div>
 
-        <!-- Section 1 Image Block -->
-        <div class="img-container" id="ch1-img">
-            <span class="loading-text">Capturing the tide</span>
-        </div>
 
-        <!-- Block 2: Chapter I Content -->
-        <section id="chapter-1">
-            <h2 class="section-title">I. Waves of Sorrow</h2>
+        <!-- Chapter 1 Section -->
+        <section id="ch-1">
+            <h2 class="section-title">01 · Waves of Sorrow</h2>
             <div class="divider"></div>
 
-            <div class="story-block">
+            <div class="img-box" id="ch1-img">
+                <span class="text-blue-400">Visualizing sorrow...</span>
+            </div>
+
+            <div class="story-text">
                 <p>
-                    I remembered the way her voice used to sound, like the soft chime of bells in a distant wind. Now, that sound was replaced by the rhythmic thrum of the tide. Every wave that crashed against the rocks seemed to echo a name I could no longer call out. It is a strange thing to be surrounded by so much life—the gulls crying overhead, the crabs scurrying between the stones—and feel entirely alone. The world continues its mechanical dance, indifferent to the fact that one small piece of it has shattered into a million sharp fragments.
+                    I remembered the way her voice used to sound, like the soft chime of bells in a distant wind. Now, that sound was replaced by the rhythmic thrum of the tide. Every wave that crashed against the rocks seemed to echo a name I could no longer call out.
                 </p>
 
                 <p>
-                    The salt spray felt like tears that weren't mine. I wondered if the ocean was tired of carrying all the sorrows that people brought to its edge. We come here to lose ourselves, to throw our burdens into the deep, hoping they will sink and never resurface. But the ocean always breathes them back. It churns the sadness into foam and deposits it back at our feet. There is no escaping the weight; there is only learning how to stand while carrying it. My legs felt weak, the sand shifting beneath me like a promise that couldn't be kept.
+                    The salt spray felt like tears that weren't mine. I wondered if the ocean was tired of carrying all the sorrows that people brought to its edge. We come here to lose ourselves, to throw our burdens into the deep, hoping they will sink and never resurface.
                 </p>
             </div>
         </section>
 
-        <!-- Section 2 Image Block -->
-        <div class="img-container" id="ch2-img">
-            <span class="loading-text">Awaiting the dawn</span>
-        </div>
 
-        <!-- Block 3: Chapter II Content -->
-        <section id="chapter-2" class="mb-8">
-            <h2 class="section-title">II. Silent Horizons</h2>
+        <!-- Chapter 2 Section -->
+        <section id="ch-2">
+            <h2 class="section-title">02 · Silent Horizons</h2>
             <div class="divider"></div>
 
-            <div class="story-block">
+            <div class="img-box" id="ch2-img">
+                <span class="text-blue-400">Finding the horizon...</span>
+            </div>
+
+            <div class="story-text">
                 <p>
-                    As the sun began to dip, the blue of the horizon surrendered to a bruising purple. The grey in my heart seemed to deepen with the shadows. I realized then that I wasn't looking for an end to the grief, but for a way to live within it. The horizon is an illusion—a line that moves further away the closer you get to it. Perhaps hope is the same. It isn't a destination you arrive at, but a direction you choose to look toward, even when the sky is overcast and the path is hidden by the rising tide.
+                    As the sun began to dip, the blue of the horizon surrendered to a bruising purple. The grey in my heart seemed to deepen with the shadows. I realized then that I wasn't looking for an end to the grief, but for a way to live within it.
                 </p>
 
                 <p>
-                    I turned away from the water, the cold wind finally forcing me to move. Behind me, the ocean continued its eternal conversation with the shore. I didn't feel lighter, but I felt seen. The grey heart still beat, slower now, adjusted to the tempo of the waves. Tomorrow, the sun would rise again on a different blue, and I would return to see if the horizon had anything new to say. For now, the silence was enough. It was the only thing that didn't demand an answer I wasn't ready to give.
+                    I turned away from the water, the cold wind finally forcing me to move. Behind me, the ocean continued its eternal conversation with the shore. I didn't feel lighter, but I felt seen. For now, the silence was enough. It was the only thing that didn't demand an answer.
                 </p>
             </div>
         </section>
 
     </main>
 
+
+    <!-- Site Footer -->
     <footer>
         &copy; 2025 Hassan Jatoi &bull; All Rights Reserved
     </footer>
 
+
     <script>
+        // Initialize Icons
         lucide.createIcons();
 
-        // Scroll progress handler
+        // Handle scroll logic
         window.onscroll = () => {
-            const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (document.documentElement.scrollTop / h) * 100;
+            let h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (document.documentElement.scrollTop / h) * 100;
             document.getElementById("progress-bar").style.width = scrolled + "%";
 
             const fab = document.getElementById("backToTop");
@@ -304,51 +278,40 @@
             else fab.classList.remove("visible");
         };
 
-        // Image loader function
-        function displayImage(containerId, urls) {
+        // Modern Image Loader
+        function loadImage(containerId, urls) {
             const container = document.getElementById(containerId);
             let i = 0;
+            const img = new Image();
 
-            function tryLoad() {
+            function tryNext() {
                 if (i >= urls.length) {
-                    container.innerHTML = `<span class="text-slate-300 text-xs">Visual unavailable</span>`;
+                    container.innerHTML = `<span class="text-gray-400 text-sm">Visual unavailable</span>`;
                     return;
                 }
-
-                const img = new Image();
                 img.src = urls[i++];
                 img.onload = () => {
+                    img.classList.add("loaded");
                     container.innerHTML = "";
-                    img.classList.add('loaded');
                     container.appendChild(img);
                 };
-                img.onerror = tryLoad;
+                img.onerror = tryNext;
             }
-            tryLoad();
+            tryNext();
         }
 
-        // Image data
-        const images = {
-            "cover-img": [
-                "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1200&q=80",
-                "https://picsum.photos/1200/675?random=11"
-            ],
-            "ch1-img": [
-                "https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=1200&q=80",
-                "https://picsum.photos/1200/675?random=12"
-            ],
-            "ch2-img": [
-                "https://images.unsplash.com/photo-1502657877623-f66bf489d236?auto=format&fit=crop&w=1200&q=80",
-                "https://picsum.photos/1200/675?random=13"
-            ]
+        // Image Assets
+        const assets = {
+            "cover-img": ["https://picsum.photos/1200/800?random=401", "https://picsum.photos/1200/800?random=402"],
+            "ch1-img": ["https://picsum.photos/1200/800?random=501", "https://picsum.photos/1200/800?random=502"],
+            "ch2-img": ["https://picsum.photos/1200/800?random=601", "https://picsum.photos/1200/800?random=602"]
         };
 
-        // Initialize images on load
-        window.addEventListener('DOMContentLoaded', () => {
-            for (const [id, urls] of Object.entries(images)) {
-                displayImage(id, urls);
-            }
-        });
+        // Start Loaders
+        loadImage("cover-img", assets["cover-img"]);
+        loadImage("ch1-img", assets["ch1-img"]);
+        loadImage("ch2-img", assets["ch2-img"]);
     </script>
+
 </body>
 </html>
